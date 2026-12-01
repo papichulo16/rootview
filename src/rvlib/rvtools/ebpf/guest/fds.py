@@ -6,8 +6,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from rootview.rvprim import Guest, RootviewError
-from rootview.rvtools.common import Layout, is_kernel_va, qwords, read_u64
-from rootview.rvtools.tasks import Tasks
+from rootview.rvtools.core.common import Layout, is_kernel_va, qwords, read_u64
+from rootview.rvtools.kernel.tasks import Tasks
 
 PROG, LINK, MAP, PERF = "prog", "link", "map", "perf"
 FOPS = {"bpf_prog_fops": PROG, "bpf_link_fops": LINK, "bpf_link_fops_poll": LINK, "bpf_map_fops": MAP,

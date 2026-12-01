@@ -6,7 +6,7 @@
 import sys
 
 from rootview.rvtools import Tasks, attach
-from rootview.rvtools.tasks import SOURCES
+from rootview.rvtools.kernel.tasks import SOURCES
 
 with attach(sys.argv[1] if len(sys.argv) > 1 else None) as g:
     tasks = Tasks(g)

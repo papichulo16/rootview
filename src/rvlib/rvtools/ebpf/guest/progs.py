@@ -11,8 +11,8 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from rootview.rvprim import Guest, RootviewError
-from rootview.rvtools.clock import Clock
-from rootview.rvtools.common import Layout, is_kernel_va, printable, qwords, read_cstr, read_u32, read_u64
+from rootview.rvtools.core.clock import Clock
+from rootview.rvtools.core.common import Layout, is_kernel_va, printable, qwords, read_cstr, read_u32, read_u64
 from rootview.rvtools.ebpf.isa.insn import SLOT
 
 # the kernel's own caps: BPF_COMPLEXITY_LIMIT_INSNS, MAX_USED_MAPS, BPF_MAX_SUBPROGS

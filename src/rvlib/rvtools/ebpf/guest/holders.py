@@ -12,7 +12,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 from rootview.rvprim import Guest
-from rootview.rvtools.common import is_kernel_va, read_u64
+from rootview.rvtools.core.common import is_kernel_va, read_u64
 from rootview.rvtools.ebpf.guest.fds import LINK, PERF, Fd
 
 

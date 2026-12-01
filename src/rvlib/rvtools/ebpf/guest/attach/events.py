@@ -10,7 +10,7 @@ and the perf link decoder find those.
 from __future__ import annotations
 
 from rootview.rvprim import Guest, RootviewError
-from rootview.rvtools.common import Layout, is_kernel_va, read_cstr, read_u64
+from rootview.rvtools.core.common import Layout, is_kernel_va, read_cstr, read_u64
 from rootview.rvtools.ebpf.guest.attach.attachment import Attachment
 
 MAX_PROGS = 64  # BPF_TRACE_MAX_PROGS

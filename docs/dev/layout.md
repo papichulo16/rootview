@@ -10,5 +10,5 @@
 | `src/rvprim/impl/vmi/kvm-vmi/hook/` | hooks and the event loop |
 | `src/rvprim/impl/kern/` | kallsyms, BTF, fields, walks (see its README) |
 | `bind/` | `librootview.so` and its `rv_*` API (`rootview.h`) |
-| `src/rvlib/` | the Python package: `rvprim.py`, `rvtools/` |
+| `src/rvlib/` | the Python package: `rvprim/`, `rvtools/` |
 | `examples/` | scripts using rvtools |

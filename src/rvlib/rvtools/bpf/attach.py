@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 
 from rootview.rvprim import Guest, RootviewError
-from rootview.rvtools.common import printable, qwords, read_u32, read_u64
+from rootview.rvtools.core.common import printable, qwords, read_u32, read_u64
 
 ARRAY_MAX = 64
 FDS_MAX = 4096

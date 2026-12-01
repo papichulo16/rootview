@@ -12,7 +12,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from rootview.rvprim import Guest
-from rootview.rvtools.common import Layout, is_kernel_va, read_cstr, read_u64
+from rootview.rvtools.core.common import Layout, is_kernel_va, read_cstr, read_u64
 from rootview.rvtools.ebpf.guest.attach.attachment import Attachment
 from rootview.rvtools.ebpf.guest.attach.cgroups import Cgroups
 from rootview.rvtools.ebpf.guest.attach.perf import Perf

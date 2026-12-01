@@ -5,9 +5,9 @@ import os
 import socket
 from dataclasses import asdict, fields
 
-from rootview.rvprim import _structs as s
-from rootview.rvprim._lib import RootviewError, call, declare, fill, lib, lock, text
-from rootview.rvprim.types import Vm, VmConfig
+from rootview.rvprim.core import _structs as s
+from rootview.rvprim.core._lib import RootviewError, call, declare, fill, lib, lock, text
+from rootview.rvprim.core.types import Vm, VmConfig
 
 _err = (c.c_char_p, c.c_size_t)
 _name = (c.c_char_p, *_err)

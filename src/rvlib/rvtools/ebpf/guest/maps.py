@@ -6,7 +6,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from rootview.rvprim import Guest
-from rootview.rvtools.common import Layout, read_u32
+from rootview.rvtools.core.common import Layout, read_u32
 
 ARRAY = "BPF_MAP_TYPE_ARRAY"
 

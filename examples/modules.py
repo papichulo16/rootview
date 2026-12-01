@@ -6,7 +6,7 @@
 import sys
 
 from rootview.rvtools import Modules, attach
-from rootview.rvtools.modules import SOURCES, STATES
+from rootview.rvtools.kernel.modules import SOURCES, STATES
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 carve = "--carve" in sys.argv

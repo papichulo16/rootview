@@ -5,7 +5,7 @@ from __future__ import annotations
 import subprocess
 from dataclasses import dataclass
 
-from rootview.rvprim._lib import RootviewError
+from rootview.rvprim.core._lib import RootviewError
 
 ADB_TIMEOUT = 10
 # where pkvmi-mod's device and CLI are; the CLI path matches PKVMI_ADB_CLI_PATH

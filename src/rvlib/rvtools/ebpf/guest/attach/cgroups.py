@@ -8,7 +8,7 @@ prog NULL and the link set, so it is found here and in link_idr both.
 from __future__ import annotations
 
 from rootview.rvprim import Guest, RootviewError
-from rootview.rvtools.common import Layout, is_kernel_va, qwords, read_cstr, read_u32, read_u64
+from rootview.rvtools.core.common import Layout, is_kernel_va, qwords, read_cstr, read_u32, read_u64
 from rootview.rvtools.ebpf.guest.attach.attachment import Attachment
 
 MAX_CGROUPS = 65536

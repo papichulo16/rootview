@@ -5,7 +5,7 @@ import os
 import threading
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[4]
 ERR_MAX = 512
 
 # reentrant: Guest.__del__ can run from a GC pass inside a locked call

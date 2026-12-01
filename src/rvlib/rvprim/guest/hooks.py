@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import ctypes as c
 
-from rootview.rvprim import _structs as s
-from rootview.rvprim._lib import call, declare, fill, text
-from rootview.rvprim.types import Hook, HookEvent
+from rootview.rvprim.core import _structs as s
+from rootview.rvprim.core._lib import call, declare, fill, text
+from rootview.rvprim.core.types import Hook, HookEvent
 
 KINDS = ("register", "breakpoint", "cpuid", "descriptor", "mem")
 DESCRIPTORS = {1: "idtr", 2: "gdtr", 3: "ldtr", 4: "tr"}

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import ctypes as c
 
-from rootview.rvprim import _structs as s
-from rootview.rvprim._lib import call, declare
+from rootview.rvprim.core import _structs as s
+from rootview.rvprim.core._lib import call, declare
 
 _err = (c.c_char_p, c.c_size_t)
 _h = c.c_void_p

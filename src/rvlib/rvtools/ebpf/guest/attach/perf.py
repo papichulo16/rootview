@@ -8,7 +8,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 
 from rootview.rvprim import Guest
-from rootview.rvtools.common import is_kernel_va, read_u64
+from rootview.rvtools.core.common import is_kernel_va, read_u64
 from rootview.rvtools.ebpf.guest.attach.attachment import Attachment
 from rootview.rvtools.ebpf.guest.attach.events import Events
 from rootview.rvtools.ebpf.guest.fds import PERF, Fd

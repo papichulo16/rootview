@@ -1,9 +1,9 @@
-from rootview.rvprim._lib import RootviewError, lib
-from rootview.rvprim.guest import Guest, Rootview
-from rootview.rvprim.kernel import WALK_MAX
-from rootview.rvprim.phone import Phone, inspect_phone, list_phones
-from rootview.rvprim.types import BtfType, Field, Hook, HookEvent, KernelInfo, Symbol, Task, Value, Vm, VmConfig
-from rootview.rvprim.vm import (
+from rootview.rvprim.core._lib import RootviewError, lib
+from rootview.rvprim.guest.guest import Guest, Rootview
+from rootview.rvprim.guest.kernel import WALK_MAX
+from rootview.rvprim.targets.phone import Phone, inspect_phone, list_phones
+from rootview.rvprim.core.types import BtfType, Field, Hook, HookEvent, KernelInfo, Symbol, Task, Value, Vm, VmConfig
+from rootview.rvprim.targets.vm import (
     console,
     create_vm,
     destroy_vm,

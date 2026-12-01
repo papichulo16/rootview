@@ -4,9 +4,9 @@ import ctypes as c
 from collections.abc import Iterator
 from contextlib import contextmanager
 
-from rootview.rvprim import _structs as s
-from rootview.rvprim._lib import call, declare, fill, text
-from rootview.rvprim.types import BtfType, Field, KernelInfo, Symbol, Task, Value
+from rootview.rvprim.core import _structs as s
+from rootview.rvprim.core._lib import call, declare, fill, text
+from rootview.rvprim.core.types import BtfType, Field, KernelInfo, Symbol, Task, Value
 
 WALK_MAX = 65536
 KSYMS_CHUNK = 4096

@@ -7,7 +7,8 @@
 import json
 import sys
 
-from rootview.rvtools import Symbols, attach, pagehash
+from rootview.rvtools import Symbols, attach
+from rootview.rvtools.memory import pagehash
 
 mode, vm, path = (sys.argv[1:] + [None, None, None])[:3]
 path = path or "pagehash.json"

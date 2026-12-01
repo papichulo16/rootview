@@ -12,7 +12,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 from rootview.rvprim import Guest
-from rootview.rvtools.common import Symbols
+from rootview.rvtools.core.common import Symbols
 from rootview.rvtools.ebpf.analysis.refs import Ref
 from rootview.rvtools.ebpf.guest.maps import MapInfo, Maps
 

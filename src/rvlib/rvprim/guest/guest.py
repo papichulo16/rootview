@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import ctypes as c
 
-from rootview.rvprim._lib import (
+from rootview.rvprim.core._lib import (
     ERR_MAX,
     RootviewError,
     call,
@@ -14,11 +14,11 @@ from rootview.rvprim._lib import (
     pkvm_lock,
     text,
 )
-from rootview.rvprim.hooks import HookMixin
-from rootview.rvprim.kernel import KernelMixin
-from rootview.rvprim.memory import MemoryMixin
-from rootview.rvprim.types import Symbol
-from rootview.rvprim.vm import list_vms
+from rootview.rvprim.guest.hooks import HookMixin
+from rootview.rvprim.guest.kernel import KernelMixin
+from rootview.rvprim.guest.memory import MemoryMixin
+from rootview.rvprim.core.types import Symbol
+from rootview.rvprim.targets.vm import list_vms
 
 _err = (c.c_char_p, c.c_size_t)
 declare({

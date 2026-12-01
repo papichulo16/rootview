@@ -5,9 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from rootview.rvprim import Guest, RootviewError
-from rootview.rvtools.bpf_attach import Attachments, cstr
-from rootview.rvtools.bpf_helpers import Helpers
-from rootview.rvtools.common import Layout, qwords, read_u32
+from rootview.rvtools.bpf.attach import Attachments, cstr
+from rootview.rvtools.bpf.helpers import Helpers
+from rootview.rvtools.core.common import Layout, qwords, read_u32
 
 
 @dataclass(frozen=True)
