@@ -11,7 +11,7 @@ build-backend = "setuptools.build_meta"
 
 # the import name stays rootview; the folder is tool-src/rvlib
 [tool.setuptools]
-package-dir = {"rootview" = "tool-src/rvlib"}
+package-dir = {"rootview" = "../tool-src/rvlib"}
 packages = [
     "rootview",
     "rootview.rvprim",

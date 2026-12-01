@@ -37,7 +37,7 @@ class GuestPool:
 
     async def start(self) -> None:
         if self.prim is None:
-            raise BackendError("the rootview package is not installed (pip install -e the repo root)")
+            raise BackendError("the rootview package is not installed (pip install -e build/)")
         await self.vm(self._load)
         self.ready = True
 

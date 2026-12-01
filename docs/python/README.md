@@ -1,8 +1,8 @@
 # Python API
 
 ```sh
-make lib            # builds librootview.so at the repo root
-pip install -e .    # the rootview package (no dependencies)
+make lib                # builds librootview.so at the repo root
+pip install -e build    # the rootview package (no dependencies)
 ```
 
 ```python

@@ -3,7 +3,7 @@
 ```sh
 make            # rv
 make lib        # librootview.so (bind/Makefile)
-pip install -e .
+pip install -e build
 ```
 
 Needs libvmi and libvirt, and a host running the KVMI kernel (kvmi-vm).

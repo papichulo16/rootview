@@ -14,6 +14,6 @@ They report facts and make no verdicts.
 | `ebpf.py` | every loaded eBPF program, its helpers, maps and attachments, then every map (`--dump` for the instructions) |
 
 ```sh
-make lib && pip install -e .    # librootview.so and the rootview package
-python examples/tasks.py [vm]   # vm defaults to the first running kvmi guest
+make lib && pip install -e build    # librootview.so and the rootview package
+python examples/tasks.py [vm]       # vm defaults to the first running kvmi guest
 ```
