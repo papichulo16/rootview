@@ -1,4 +1,4 @@
-#include "pkvmi/pkvmi_walk.h"
+#include "vmi/pkvm-vmi/pkvmi_walk.h"
 
 #include <inttypes.h>
 #include <stdbool.h>

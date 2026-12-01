@@ -1,5 +1,5 @@
 #define _GNU_SOURCE /* memmem */
-#include "pkvmi/pkvmi_adb.h"
+#include "vmi/pkvm-vmi/pkvmi_adb.h"
 
 #include <errno.h>
 #include <inttypes.h>

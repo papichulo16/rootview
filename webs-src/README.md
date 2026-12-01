@@ -1,7 +1,7 @@
 QUICK START
 -----------
     git clone https://github.com/papichulo16/rootview.git
-    cd rootview/web-ui/dynamic
+    cd rootview/webs-src/dynamic
     git checkout 2-webserver
     ./run.sh
 

@@ -135,8 +135,8 @@ static void build_domain_xml(const vm_config_t *cfg, const char *qmp_abs, const 
     xml_append(xml, &len, "  </devices>\n");
 
     /* qmp/monitor go through commandline passthrough (rather than libvirt's
-     * own channels) so vm_console() can keep talking to a plain qemu HMP
-     * socket exactly like it did when rv forked qemu itself. */
+     * own channels) so rootview.rvprim.console() can talk to a plain qemu
+     * HMP socket. */
     xml_append(xml, &len, "  <qemu:commandline>\n");
     xml_append(xml, &len, "    <qemu:arg value='-qmp'/>\n    <qemu:arg value='unix:%s,server,nowait'/>\n", qmp_abs);
     xml_append(xml, &len, "    <qemu:arg value='-monitor'/>\n    <qemu:arg value='unix:%s,server,nowait'/>\n",

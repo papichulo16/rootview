@@ -13,10 +13,4 @@ int vm_stop(const char *name, char *err, size_t err_len);
 int vm_restart(const char *name, char *err, size_t err_len);
 int vm_destroy(const char *name, bool force, char *err, size_t err_len);
 
-void vm_inspect(const char *name);
-void vm_list(void);
-
-/* connects the calling terminal to the VM's QEMU monitor socket, blocks until ^] */
-int vm_console(const char *name, char *err, size_t err_len);
-
 #endif

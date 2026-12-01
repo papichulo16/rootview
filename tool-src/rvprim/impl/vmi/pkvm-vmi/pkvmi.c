@@ -5,8 +5,8 @@
 #include <string.h>
 #include <strings.h>
 
-#include "pkvmi/pkvmi_adb.h"
-#include "pkvmi/pkvmi_walk.h"
+#include "vmi/pkvm-vmi/pkvmi_adb.h"
+#include "vmi/pkvm-vmi/pkvmi_walk.h"
 #include "vmi/vmi.h"
 #include "vmi/vmi_ops.h"
 

@@ -1,4 +1,4 @@
-"""Guest lifecycle, as ``rv vm`` does it."""
+"""Guest lifecycle."""
 
 from __future__ import annotations
 

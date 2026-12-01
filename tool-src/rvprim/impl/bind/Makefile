@@ -1,4 +1,4 @@
-# librootview.so: the engine and the rv_* api, without the command-line front ends
+# librootview.so: the engine and the rv_* api
 
 ROOT := ../../../..
 IMPL_DIR := $(ROOT)/tool-src/rvprim/impl
@@ -11,8 +11,7 @@ CC := gcc
 CFLAGS := -Wall -Wextra -O2 -g -fPIC -fvisibility=hidden -I$(INTF_DIR) $(shell pkg-config --cflags libvmi)
 LDFLAGS := -shared $(shell pkg-config --libs libvmi) -lvirt -Wl,-rpath,'$$ORIGIN' -Wl,--no-undefined
 
-FRONT_ENDS := $(IMPL_DIR)/main.c $(IMPL_DIR)/kvmi/kvmi_shell.c $(wildcard $(IMPL_DIR)/*/*_cli.c)
-SRCS := $(filter-out $(FRONT_ENDS),$(shell find $(IMPL_DIR) -name '*.c'))
+SRCS := $(shell find $(IMPL_DIR) -name '*.c')
 OBJS := $(patsubst $(IMPL_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 
 all: $(TARGET)
