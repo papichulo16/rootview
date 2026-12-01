@@ -9,9 +9,9 @@ dependencies = []
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
-# the import name stays rootview; the folder is tool-src/rvlib
+# the import name stays rootview; the folder is src/rvlib
 [tool.setuptools]
-package-dir = {"rootview" = "../tool-src/rvlib"}
+package-dir = {"rootview" = "../src/rvlib"}
 packages = [
     "rootview",
     "rootview.rvprim",

@@ -5,7 +5,7 @@ layouts from BTF. Both are decoded out of its memory, so no symbol files
 are needed. All access goes through the vmi module (`vmi/vmi.h`), so the
 same code runs on every backend; what differs by architecture (x86_64 or
 arm64, from `vmi_arch`) is picked here.
-Headers are in `tool-src/rvprim/intf/kern/`.
+Headers are in `src/rvprim/intf/kern/`.
 
 ## Files
 
