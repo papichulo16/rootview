@@ -1,4 +1,5 @@
 build/pic/
+build/obj/
 .rootview/
 
 .gdb_history
