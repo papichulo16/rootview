@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import threading
+import time
 from collections.abc import Callable
 from types import ModuleType
 from typing import Any, TypeVar
@@ -20,6 +21,8 @@ except ImportError:
 
 T = TypeVar("T")
 
+PROFILE_RETRY = 5.0
+
 
 class GuestPool:
     def __init__(self, store: str | None = None, prim: ModuleType | None = None) -> None:
@@ -27,6 +30,7 @@ class GuestPool:
         self.prim = prim or rvprim
         self.ready = False
         self.profile_errors: dict[str, str] = {}
+        self._profile_due: dict[str, float] = {}
         self._guests: dict[str, Any] = {}
         self._locks: dict[str, threading.Lock] = {}
         self._mutex = threading.Lock()
@@ -97,16 +101,20 @@ class GuestPool:
         return self._call(self.prim.Rootview, "pkvm-vmi", vm_id, False)
 
     def _attach(self, vm_id: str) -> Any:
-        if vm_id in self._guests:
-            return self._guests[vm_id]
-        g = self._open(vm_id)
+        g = self._guests.get(vm_id)
+        if g is None:
+            g = self._guests[vm_id] = self._open(vm_id)
+        if not g.profiled and time.monotonic() >= self._profile_due.get(vm_id, 0.0):
+            self._profile(vm_id, g)
+        return g
+
+    def _profile(self, vm_id: str, g: Any) -> None:
         try:
             g.load_profile()
             self.profile_errors.pop(vm_id, None)
         except self.prim.RootviewError as e:
             self.profile_errors[vm_id] = str(e)
-        self._guests[vm_id] = g
-        return g
+            self._profile_due[vm_id] = time.monotonic() + PROFILE_RETRY
 
     def _running(self, vm_id: str) -> bool:
         try:
@@ -124,6 +132,7 @@ class GuestPool:
         if g is not None:
             g.close()
         self.profile_errors.pop(vm_id, None)
+        self._profile_due.pop(vm_id, None)
 
     def _close_all(self) -> None:
         for vm_id in list(self._guests):

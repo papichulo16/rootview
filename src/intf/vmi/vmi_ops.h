@@ -26,6 +26,8 @@ struct vmi_ops {
     int (*write_virt)(vmi_session_t *session, uint64_t vaddr, const void *buf, size_t len, char *err,
                       size_t err_len);
     int (*translate_virt)(vmi_session_t *session, uint64_t vaddr, uint64_t *paddr, char *err, size_t err_len);
+    /* NULL when the backend caches nothing that could go stale */
+    int (*refresh_paging)(vmi_session_t *session, char *err, size_t err_len);
 
     int (*pause)(vmi_session_t *session, char *err, size_t err_len);
     int (*resume)(vmi_session_t *session, char *err, size_t err_len);

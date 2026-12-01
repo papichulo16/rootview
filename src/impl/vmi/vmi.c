@@ -112,6 +112,12 @@ int vmi_translate_virt(vmi_session_t *session, uint64_t vaddr, uint64_t *paddr, 
     return session->ops->translate_virt(session, vaddr, paddr, err, err_len);
 }
 
+int vmi_refresh_paging(vmi_session_t *session, char *err, size_t err_len) {
+    if (vmi_need(session, session->ops, "refresh_paging", err, err_len) != 0) return -1;
+    if (!session->ops->refresh_paging) return 0;
+    return session->ops->refresh_paging(session, err, err_len);
+}
+
 int vmi_pause(vmi_session_t *session, char *err, size_t err_len) {
     if (vmi_need(session, VMI_OP(session, pause), "pause", err, err_len) != 0) return -1;
     return session->ops->pause(session, err, err_len);
