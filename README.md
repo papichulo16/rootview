@@ -27,16 +27,16 @@ Our senior design professor forced us to make a web GUI to showcase the tool.
 ### Init
 You need to set up bare-metal KVM-VMI, we have a VM with it all set up in `RELEASES`. But if you need to do it yourself for your machine, [just follow this guide](https://kvm-vmi.github.io/kvm-vmi/kvmi-v7/setup.html)
 
-For a current host (Ubuntu 26.10, Linux 7.3), use the KVMI port in [`kvmi/`](kvmi/README.md) instead. This folder contains patched KVM modules for the stock kernel, QEMU 11 and LibVMI.
+For a current host (Ubuntu 26.10, Linux 7.3), use the KVMI port in [`scripts/kvmi/`](scripts/kvmi/README.md) instead. This folder contains patched KVM modules for the stock kernel, QEMU 11 and LibVMI.
 
 #### Docker building
-Build inside docker image built in `build/Dockerfile`. This docker container should setup LibVMI for you.
+Build inside the docker image from `build/Dockerfile`. It sets up libkvmi and LibVMI for you.
 
-build docker container: `docker build build -t rootview`
+build docker image (from the repo root): `docker build -f build/Dockerfile -t rootview .`
 
-run docker container: `docker run --rm -it -v $(pwd):/root/env rootview /bin/bash`
+build rootview in it: `docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/rootview rootview make`
 
-inside docker container run `make all`
+if the host has no LibVMI of its own, copy the image's next to `librootview.so`: `build/copy-libvmi.sh`
 
 Afterwards, just run the tool outside the docker container.
 

@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # pulls libvmi's shared libraries out of the built docker image and drops
-# them next to the `rv` binary, where the Makefile's $ORIGIN rpath looks for
-# them. only needed if the host isn't already running its own bare-metal
-# libvmi build - see README.
+# them in the repo root next to librootview.so, where its $ORIGIN rpath looks
+# for them first. only needed if the host has no libvmi of its own (e.g. a
+# laptop driving a phone over pkvm-vmi) - see README.
+#
+# libvmi opens libkvmi.so at runtime by name, so a copy here would not be
+# found; a kvm-vmi host already has libkvmi installed.
 set -euo pipefail
 
 IMAGE="${1:-rootview}"
@@ -26,7 +29,7 @@ for f in "$tmp"/libvmi.so*; do
 done
 
 if [ "$copied" -eq 0 ]; then
-    echo "error: no libvmi.so* found in $IMAGE:/usr/local/lib - was it built with 'docker build build -t $IMAGE'?" >&2
+    echo "error: no libvmi.so* found in $IMAGE:/usr/local/lib - was it built with 'docker build -f build/Dockerfile -t $IMAGE .'?" >&2
     exit 1
 fi
 
