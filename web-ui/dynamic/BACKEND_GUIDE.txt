@@ -2,7 +2,7 @@
 1. HOW I WAS RUNNING WEBSITE FOR TESTING
 ===============================================================================
 
-From `src/ui/dynamic/` (this directory):
+From `web-ui/dynamic/` (this directory):
 
     ./run.sh
 

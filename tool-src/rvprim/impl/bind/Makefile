@@ -1,8 +1,8 @@
 # librootview.so: the engine and the rv_* api, without the command-line front ends
 
-ROOT := ../../..
-IMPL_DIR := $(ROOT)/src/impl
-INTF_DIR := $(ROOT)/src/intf
+ROOT := ../../../..
+IMPL_DIR := $(ROOT)/tool-src/rvprim/impl
+INTF_DIR := $(ROOT)/tool-src/rvprim/intf
 BIND_DIR := $(IMPL_DIR)/bind
 BUILD_DIR := $(ROOT)/build/pic
 TARGET := $(ROOT)/librootview.so

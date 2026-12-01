@@ -9,6 +9,16 @@ dependencies = []
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools.packages.find]
-where = ["src"]
-include = ["rootview", "rootview.*"]
+# the import name stays rootview; the folder is tool-src/rvlib
+[tool.setuptools]
+package-dir = {"rootview" = "tool-src/rvlib"}
+packages = [
+    "rootview",
+    "rootview.rvprim",
+    "rootview.rvtools",
+    "rootview.rvtools.ebpf",
+    "rootview.rvtools.ebpf.analysis",
+    "rootview.rvtools.ebpf.guest",
+    "rootview.rvtools.ebpf.guest.attach",
+    "rootview.rvtools.ebpf.isa",
+]

@@ -1,7 +1,7 @@
-SRC_DIR := src
+SRC_DIR := tool-src
 BUILD_DIR := build/obj
-INTF_DIR := src/intf
-IMPL_DIR := src/impl
+INTF_DIR := tool-src/rvprim/intf
+IMPL_DIR := tool-src/rvprim/impl
 TARGET := rv
 
 CC := gcc
@@ -18,7 +18,7 @@ OBJS := $(patsubst $(IMPL_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 
 all: $(TARGET)
 
-# librootview.so for the python bindings; see src/impl/bind/Makefile
+# librootview.so for the python bindings; see tool-src/rvprim/impl/bind/Makefile
 lib:
 	$(MAKE) -C $(IMPL_DIR)/bind
 
